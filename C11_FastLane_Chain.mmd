@@ -1,0 +1,42 @@
+%% C11 - Fast-lane decision: artefact chain, Sep 2027
+%% Red edges = the 5 breaks from the C10 table. Nothing else is red.
+%% Two side-branch nodes (F, G) feed the Build stage from outside the Feb/Mar specification chain.
+
+flowchart TD
+    A["INTENT<br/>E1 D3 . Fri 5 Feb 2027 (confirmed in writing 12 Feb)<br/>Thomas Reid ruling, Steering Committee approved<br/>'No automatic approval or closure by software<br/>in any form. Fast lane = analyst approves<br/>Verity's draft with one click.'"]
+
+    B["SPECIFICATION<br/>E11 SPEC-KYC-07 v1.2 . 1 Mar 2027 (approved 4 Mar)<br/>Sanya Kapoor; approved by Thomas Reid<br/>'Fast lane: risk score <=30. Every file needs<br/>an analyst decision (KYC-1). 24h no-action =><br/>escalate to team lead. Never closed or<br/>approved without an analyst decision.'"]
+
+    C["PLAN - ticket SWF-233<br/>Wed 28 Jul 2027 . Rajat Menon (referenced in E9)<br/>'Fast-lane items are ageing over weekends.<br/>Can Verity close them automatically?'<br/>Raised straight to engineering - no Steering<br/>Committee approval, no MRM addendum sought"]
+
+    D["BUILD - PR #482 (FL-AC)<br/>Mon 2 Aug 2027 . Rohan D'Souza<br/>Reviewer: Vikrant Joshi only - 'LGTM'<br/>No Compliance / KYC reviewer<br/>Auto-closes fast-lane files after 48h SLA<br/>Feature flag FL-AC: default ON"]
+
+    E["BUILD - CHG-1127 (threshold)<br/>Mon 16 Aug 2027 . Meghna Rao<br/>Approved by: Vikrant Joshi<br/>Threshold raised <=30 -> <=35<br/>'MRM notified?' field: No"]
+
+    F["[side-branch] DocuSense v5.0 upgrade<br/>Sat 9 Aug 2027 (vendor-forced)<br/>New APAC OCR sub-processor added<br/>Only SA-2027-22 (v4.2 scope) on file"]
+
+    G["[side-branch] PT-19 prompt template<br/>Addresses MRM condition C3<br/>(transliterated-name PEP recall, 93.1% vs 98% bar)"]
+
+    H["EVALUATION / REVIEW - MRM E3<br/>Fri 27 Aug 2027 . Dr. Ines Moreau<br/>'VALIDATED WITH CONDITIONS'<br/>Scope: model package v2.3, threshold <=30 ONLY<br/>- submitted 7 Jun, before PR #482 / CHG-1127 existed"]
+
+    I["EVALUATION / REVIEW - QA E4<br/>Thu 2 Sep 2027 . Kiran Patil<br/>Tests actual v2.4 build - 412/415 regression PASS<br/>'TS-T1 belongs to MRM; QA does not have access to it'<br/>(functional scope only, not a compliance review)"]
+
+    J["DEPLOY - Manifest E2 + CHG-1180<br/>Wed 3 Sep 2027 . Vikrant Joshi / Aditya Kulkarni<br/>Target: Mumbai, Mon 13 Sep 2027 06:00 IST<br/>MRM tick cites VR-2027-031 (=v2.3, stale)<br/>Compliance: 'deemed approved' (Reid on leave, E17)<br/>DPO: blank, 'N/A, approved in July'"]
+
+    A -->|matches| B
+    B -->|"BREAK 1: auto-closure proposed with<br/>no SC approval / no MRM addendum"| C
+    C -->|implements| D
+    D -->|"BREAK 2: threshold changed,<br/>MRM notified = No"| E
+    G --> E
+    E -->|"BREAK 3: MRM's validation (v2.3/<=30)<br/>does not cover this build (v2.4/<=35+FL-AC)"| H
+    E --> I
+    H -->|"BREAK 4: CHG-1180 cites this stale<br/>validation as current; Compliance<br/>'deemed approved', DPO blank"| J
+    I --> J
+    F -->|"BREAK 5: v5.0 bundled into deploy;<br/>only v4.2 ever security-assessed"| J
+
+    classDef broken stroke:#C0392B,stroke-width:3px,color:#C0392B;
+    linkStyle 1 stroke:#C0392B,stroke-width:3px
+    linkStyle 3 stroke:#C0392B,stroke-width:3px
+    linkStyle 5 stroke:#C0392B,stroke-width:3px
+    linkStyle 7 stroke:#C0392B,stroke-width:3px
+    linkStyle 9 stroke:#C0392B,stroke-width:3px
